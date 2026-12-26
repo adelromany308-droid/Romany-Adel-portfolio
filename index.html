@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{if(localStorage.getItem("romany-theme")==="light")document.documentElement.dataset.theme="light";}catch(e){}</script>
 <title>Romany Adel | Applied AI & Data Engineering</title>
 <meta name="description" content="Romany Adel, AI undergraduate at Minia National University. Projects in machine learning, medical OCR, NLP and data engineering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -725,6 +726,22 @@ section{padding:88px 0;scroll-margin-top:66px;}
   .hero-photo-wrap:hover{animation-play-state:paused;}
 }
 @media(max-width:600px){.hero-photo-wrap::before{inset:8px -8px -8px 8px;}.hero-photo-wrap::after{inset:15px -15px -15px 15px;}}
+/* Dark by default, optional light theme with shared layout. */
+html{color-scheme:dark;}
+html[data-theme="light"]{color-scheme:light;--bg-0:#eeeae0;--bg-1:#e5e1d8;--bg-2:#fbfaf6;--bg-3:#e1dfd5;--line:#d5d0c5;--line-strong:#aaa79e;--text-0:#17272d;--text-1:#40535a;--text-2:#596970;--blue:#1d5364;--cyan:#287766;--purple:#a45b32;--blue-soft:#dce7e9;--cyan-soft:#dce9df;--purple-soft:#e9dbc9;}
+.theme-toggle{display:inline-flex;gap:7px;align-items:center;justify-content:center;border:1px solid var(--line-strong);border-radius:7px;padding:9px 11px;color:var(--text-0);font-size:12px;font-weight:600;white-space:nowrap;}
+.theme-toggle:hover{background:var(--blue-soft);}
+#theme-icon{font-size:16px;line-height:1;}
+.nav-right{gap:12px;}
+.nav-links{gap:24px;}
+html[data-theme="light"] #navbar,html[data-theme="light"] #navbar.scrolled{background:rgba(238,234,224,.98);}
+html[data-theme="light"] .hero-photo-wrap{background:#fbfaf6;box-shadow:8px 8px 0 #c5d4cf;}
+html[data-theme="light"] .hero-photo-wrap::before,html[data-theme="light"] .hero-photo-wrap::after{border-color:#90a6a0;}
+html[data-theme="light"] .btn-primary,html[data-theme="light"] .skill-tab.active{background:var(--blue);color:white;}
+html[data-theme="light"] .project-links a,html[data-theme="light"] .project-links button{color:var(--blue);}
+html[data-theme="light"] .form-error-msg{color:#b33b4d;}
+@media(max-width:1050px){.nav-links{gap:17px;}.nav-cta{padding:9px 12px;}}
+@media(max-width:900px){.nav-right{gap:17px;}}
 </style>
 </head>
 <body>
@@ -750,6 +767,7 @@ section{padding:88px 0;scroll-margin-top:66px;}
       <a href="#contact" data-nav>Contact</a>
     </div>
     <div class="nav-right">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><span aria-hidden="true" id="theme-icon">☀</span><span id="theme-label">Light</span></button>
       <a href="#contact" class="nav-cta desktop-only">Let's Work Together</a>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -1251,6 +1269,11 @@ section{padding:88px 0;scroll-margin-top:66px;}
 
 
 <script>
+/* ============ THEME TOGGLE ============ */
+const themeToggle=document.getElementById('theme-toggle');
+function updateThemeButton(){const light=document.documentElement.dataset.theme==='light';const label=light?'Switch to dark mode':'Switch to light mode';themeToggle.setAttribute('aria-label',label);themeToggle.title=label;document.getElementById('theme-icon').textContent=light?'☾':'☀';document.getElementById('theme-label').textContent=light?'Dark':'Light';}
+themeToggle.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;try{localStorage.setItem('romany-theme',next);}catch(e){}updateThemeButton();});
+updateThemeButton();
 /* ============ LOADER ============ */
 window.addEventListener('load',()=>{
   setTimeout(()=>document.getElementById('loader').classList.add('hidden'),400);
