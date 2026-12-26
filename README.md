@@ -2,7 +2,7 @@
 
 Personal portfolio of Romany Adel, an Artificial Intelligence undergraduate at Minia National University (Class of 2028).
 
-**[Explore my portfolio](https://portfolio-romany-adel.vercel.app/)**
+**[Explore my portfolio](https://adelromany308-droid.github.io/Romany-Adel-portfolio/)**
 
 ## Areas of focus
 
