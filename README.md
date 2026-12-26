@@ -20,4 +20,4 @@ Personal portfolio of Romany Adel, an Artificial Intelligence undergraduate at M
 
 ## Connect
 
-[GitHub](https://github.com/adelromany308-droid) · [LinkedIn](https://www.linkedin.com/in/romanyadel) · [Kaggle](https://www.kaggle.com/romanyadel3)
+[GitHub](https://github.com/adelromany308-droid) · [LinkedIn](https://www.linkedin.com/in/romany-adel-31a9b6341/) · [Kaggle](https://www.kaggle.com/romanyadel3)
